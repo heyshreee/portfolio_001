@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sriram's Portfolio - Hacker Terminal Theme</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="bg-primary-bg text-text-primary min-h-screen">
+
+    <!-- Header / Navigation (Sticky Top Bar) -->
+    <header class="sticky top-0 z-50 bg-secondary-bg/95 backdrop-blur-sm shadow-xl shadow-gray-900/50 border-b border-accent/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo / Name -->
+                <div class="flex-shrink-0">
+                    <a href="#" class="text-3xl font-extrabold text-accent hover:text-white transition duration-200">
+                        SRIRAM<span class="text-gray-400">.CYBER</span>
+                    </a>
+                </div>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden sm:ml-6 sm:flex sm:space-x-8">
+                    <a href="#projects" class="text-highlight hover:text-accent px-3 py-2 rounded-lg text-lg font-medium transition duration-200 border-b-2 border-transparent hover:border-accent">Projects</a>
+                    <a href="#skills" class="text-highlight hover:text-accent px-3 py-2 rounded-lg text-lg font-medium transition duration-200 border-b-2 border-transparent hover:border-accent">Skills</a>
+                    <a href="#about" class="text-highlight hover:text-accent px-3 py-2 rounded-lg text-lg font-medium transition duration-200 border-b-2 border-transparent hover:border-accent">About</a>
+                    <a href="#education" class="text-highlight hover:text-accent px-3 py-2 rounded-lg text-lg font-medium transition duration-200 border-b-2 border-transparent hover:border-accent">Education</a>
+                    <a href="#contact" class="text-highlight hover:text-accent px-3 py-2 rounded-lg text-lg font-medium transition duration-200 border-b-2 border-transparent hover:border-accent">Contact</a>
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <button type="button" class="sm:hidden text-highlight hover:text-accent" aria-expanded="false" onclick="toggleMenu()">
+                    <svg class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu (Hidden by default) -->
+        <div class="hidden sm:hidden" id="mobile-menu">
+            <div class="px-2 pt-2 pb-3 space-y-1 bg-secondary-bg border-t border-accent/20">
+                <a href="#projects" onclick="toggleMenu()" class="block text-highlight hover:bg-primary-bg hover:text-accent px-3 py-2 rounded-md text-base font-medium transition">Projects</a>
+                <a href="#skills" onclick="toggleMenu()" class="block text-highlight hover:bg-primary-bg hover:text-accent px-3 py-2 rounded-md text-base font-medium transition">Skills</a>
+                <a href="#about" onclick="toggleMenu()" class="block text-highlight hover:bg-primary-bg hover:text-accent px-3 py-2 rounded-md text-base font-medium transition">About</a>
+                <a href="#education" onclick="toggleMenu()" class="block text-highlight hover:bg-primary-bg hover:text-accent px-3 py-2 rounded-md text-base font-medium transition">Education</a>
+                <a href="#contact" onclick="toggleMenu()" class="block text-highlight hover:bg-primary-bg hover:text-accent px-3 py-2 rounded-md text-base font-medium transition">Contact</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-24">
+        
+        <!-- 1. Hero Section -->
+        <section class="text-center py-16 md:py-32 border-b border-accent/30">
+            <p class="text-accent text-2xl mb-4 font-mono font-medium">~/start_session</p>
+            <h1 class="text-5xl sm:text-7xl md:text-8xl font-black leading-tight tracking-tighter mb-8 text-white text-glow">
+                Sriram:
+                <span class="text-accent">| ETHICAL HACKER</span>
+            </h1>
+            <p class="text-highlight max-w-4xl mx-auto text-xl mb-10">
+                A cybersecurity student passionate about **ethical hacking**, malware analysis, and building secure systems. I specialize in Linux environments and mastering advanced networking tools.
+            </p>
+            <div class="flex justify-center space-x-6">
+                <a href="#projects" class="bg-accent text-primary-bg font-bold py-3 px-10 rounded-lg hover:bg-amber-600 transition duration-300 shadow-lg shadow-accent/40 uppercase tracking-widest">
+                    _CTF_Writeups
+                </a>
+                <a href="#contact" class="border-2 border-highlight text-highlight font-bold py-3 px-10 rounded-lg hover:bg-highlight hover:text-primary-bg transition duration-300 uppercase tracking-widest">
+                    Contact_
+                </a>
+            </div>
+        </section>
+
+        <!-- 2. Projects Section -->
+        <section id="projects" class="pt-16">
+            <div class="flex items-center space-x-4 mb-12">
+                <span class="text-accent text-3xl font-mono">//</span>
+                <h2 class="text-4xl font-bold text-white">Security & Development Projects</h2>
+            </div>
+            
+            <!-- Project Filter Buttons -->
+            <div id="filter-buttons" class="flex flex-wrap gap-3 mb-12">
+                <button onclick="filterProjects('all', this)" class="bg-accent text-primary-bg font-medium py-2 px-5 rounded-full text-sm transition duration-300 shadow-lg">
+                    All Projects
+                </button>
+                <button onclick="filterProjects('cyber', this)" class="bg-gray-800 text-highlight font-medium py-2 px-5 rounded-full text-sm hover:bg-accent hover:text-primary-bg transition duration-300">
+                    Cyber Security
+                </button>
+                <button onclick="filterProjects('dev', this)" class="bg-gray-800 text-highlight font-medium py-2 px-5 rounded-full text-sm hover:bg-accent hover:text-primary-bg transition duration-300">
+                    Development/Web
+                </button>
+                <button onclick="filterProjects('data-ml', this)" class="bg-gray-800 text-highlight font-medium py-2 px-5 rounded-full text-sm hover:bg-accent hover:text-primary-bg transition duration-300">
+                    Data Science/ML
+                </button>
+            </div>
+
+            <!-- Project Grid Container -->
+            <div id="project-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Visible Projects (Initial 3) -->
+                <div id="visible-projects-container" class="contents">
+                    
+                    <!-- Project Card 1: CTF Writeups (Cyber Focus) -->
+                    <div class="project-card bg-secondary-bg rounded-xl shadow-xl shadow-gray-900/50 p-6 border-2 border-gray-800 transition transform duration-300 hover:scale-[1.03] hover:border-accent" data-category="cyber">
+                        <!-- Placeholder Image Area -->
+                        <div class="h-40 bg-gray-900 rounded-lg mb-5 flex items-center justify-center text-highlight text-sm border-2 border-dashed border-gray-700">
+                            [ Image of Linux Terminal ]
+                        </div>
+                        <h3 class="text-2xl font-semibold text-accent mb-2">CTF Writeups Repository</h3>
+                        <p class="text-highlight text-sm mb-4">Detailed solutions and walkthroughs of Capture the Flag challenges across various difficulty levels.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-gray-800 text-accent text-xs px-3 py-1 rounded-full border border-accent/50">Reverse Engineering</span>
+                            <span class="bg-gray-800 text-accent text-xs px-3 py-1 rounded-full border border-accent/50">Pwn/Exploit</span>
+                        </div>
+                        <div class="flex space-x-4 pt-2">
+                            <a href="#" class="text-accent hover:text-white flex items-center space-x-1 font-medium" aria-label="Read CTF Writeups">
+                                <span x-html="icons.externalLink"></span>
+                                <span>Read More</span>
+                            </a>
+                            <a href="https://github.com/heyshreee" class="text-highlight hover:text-accent flex items-center space-x-1 font-medium" aria-label="View Code on GitHub">
+                                <span x-html="icons.github"></span>
+                                <span>Code</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Project Card 2: Password Strength Checker (Cyber Focus) -->
+                    <div class="project-card bg-secondary-bg rounded-xl shadow-xl shadow-gray-900/50 p-6 border-2 border-gray-800 transition transform duration-300 hover:scale-[1.03] hover:border-accent" data-category="cyber dev">
+                        <!-- Placeholder Image Area -->
+                        <div class="h-40 bg-gray-900 rounded-lg mb-5 flex items-center justify-center text-highlight text-sm border-2 border-dashed border-gray-700">
+                            [ Image of Password Input Field ]
+                        </div>
+                        <h3 class="text-2xl font-semibold text-white mb-2">Password Strength Checker</h3>
+                        <p class="text-highlight text-sm mb-4">An application to check passwords for common vulnerabilities and complexity rules in real-time.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-gray-800 text-highlight text-xs px-3 py-1 rounded-full border border-gray-700">Python</span>
+                            <span class="bg-gray-800 text-highlight text-xs px-3 py-1 rounded-full border border-gray-700">Regex</span>
+                        </div>
+                        <div class="flex space-x-4 pt-2">
+                            <a href="#" class="text-accent hover:text-white flex items-center space-x-1 font-medium" aria-label="View Live Demo">
+                                <span x-html="icons.externalLink"></span>
+                                <span>See Live</span>
+                            </a>
+                            <a href="#" class="text-highlight hover:text-accent flex items-center space-x-1 font-medium" aria-label="View Code on GitHub">
+                                <span x-html="icons.github"></span>
+                                <span>Code</span>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- Project Card 3: Housing Price Predictor (Dev/ML) -->
+                    <div class="project-card bg-secondary-bg rounded-xl shadow-xl shadow-gray-900/50 p-6 border-2 border-gray-800 transition transform duration-300 hover:scale-[1.03] hover:border-accent" data-category="data-ml dev">
+                        <!-- Placeholder Image Area -->
+                        <div class="h-40 bg-gray-900 rounded-lg mb-5 flex items-center justify-center text-highlight text-sm border-2 border-dashed border-gray-700">
+                            [ Image of Data Visualization ]
+                        </div>
+                        <h3 class="text-2xl font-semibold text-white mb-2">Housing Price Predictor</h3>
+                        <p class="text-highlight text-sm mb-4">Machine learning project using regression models to predict property prices based on various features.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-gray-800 text-highlight text-xs px-3 py-1 rounded-full border border-gray-700">Python</span>
+                            <span class="bg-gray-800 text-highlight text-xs px-3 py-1 rounded-full border border-gray-700">Scikit-learn</span>
+                        </div>
+                        <div class="flex space-x-4 pt-2">
+                            <a href="#" class="text-highlight hover:text-accent flex items-center space-x-1 font-medium" aria-label="View Code on GitHub">
+                                <span x-html="icons.github"></span>
+                                <span>Code</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hidden Projects Container (The "Load More" Content) -->
+                <div id="hidden-projects-container" class="contents hidden">
+                    
+                    <!-- Project Card 4: Network Scanner Tool -->
+                    <div class="project-card bg-secondary-bg rounded-xl shadow-xl shadow-gray-900/50 p-6 border-2 border-gray-800 transition transform duration-300 hover:scale-[1.03] hover:border-accent" data-category="cyber">
+                        <div class="h-40 bg-gray-900 rounded-lg mb-5 flex items-center justify-center text-highlight text-sm border-2 border-dashed border-gray-700">
+                            [ Image of Nmap Scan Output ]
+                        </div>
+                        <h3 class="text-2xl font-semibold text-accent mb-2">Network Scanner Tool</h3>
+                        <p class="text-highlight text-sm mb-4">A custom tool built with Python to perform host discovery and port scanning on local networks.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-gray-800 text-accent text-xs px-3 py-1 rounded-full border border-accent/50">Python Sockets</span>
+                            <span class="bg-gray-800 text-accent text-xs px-3 py-1 rounded-full border border-accent/50">Networking</span>
+                        </div>
+                        <div class="flex space-x-4 pt-2">
+                            <a href="#" class="text-highlight hover:text-accent flex items-center space-x-1 font-medium" aria-label="View Code on GitHub">
+                                <span x-html="icons.github"></span>
+                                <span>Code</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Project Card 5: Secure Chat Application -->
+                    <div class="project-card bg-secondary-bg rounded-xl shadow-xl shadow-gray-900/50 p-6 border-2 border-gray-800 transition transform duration-300 hover:scale-[1.03] hover:border-accent" data-category="cyber dev">
+                        <div class="h-40 bg-gray-900 rounded-lg mb-5 flex items-center justify-center text-highlight text-sm border-2 border-dashed border-gray-700">
+                            [ Image of Encrypted Chat ]
+                        </div>
+                        <h3 class="text-2xl font-semibold text-white mb-2">Secure Chat Application</h3>
+                        <p class="text-highlight text-sm mb-4">End-to-end encrypted messaging application demonstrating secure communication protocols (e.g., AES).</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-gray-800 text-highlight text-xs px-3 py-1 rounded-full border border-gray-700">Cryptography</span>
+                            <span class="bg-gray-800 text-highlight text-xs px-3 py-1 rounded-full border border-gray-700">Sockets</span>
+                        </div>
+                        <div class="flex space-x-4 pt-2">
+                            <a href="#" class="text-highlight hover:text-accent flex items-center space-x-1 font-medium" aria-label="View Code on GitHub">
+                                <span x-html="icons.github"></span>
+                                <span>Code</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Project Card 6: SQL Injection Lab -->
+                    <div class="project-card bg-secondary-bg rounded-xl shadow-xl shadow-gray-900/50 p-6 border-2 border-gray-800 transition transform duration-300 hover:scale-[1.03] hover:border-accent" data-category="cyber dev">
+                        <div class="h-40 bg-gray-900 rounded-lg mb-5 flex items-center justify-center text-highlight text-sm border-2 border-dashed border-gray-700">
+                            [ Image of Web App Vulnerability ]
+                        </div>
+                        <h3 class="text-2xl font-semibold text-accent mb-2">SQL Injection Lab</h3>
+                        <p class="text-highlight text-sm mb-4">A controlled vulnerable web application used for demonstrating and mitigating SQL injection attacks.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-gray-800 text-accent text-xs px-3 py-1 rounded-full border border-accent/50">Web Security</span>
+                            <span class="bg-gray-800 text-accent text-xs px-3 py-1 rounded-full border border-accent/50">PHP/SQL</span>
+                        </div>
+                        <div class="flex space-x-4 pt-2">
+                            <a href="#" class="text-highlight hover:text-accent flex items-center space-x-1 font-medium" aria-label="View Code on GitHub">
+                                <span x-html="icons.github"></span>
+                                <span>Code</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div> <!-- End Project Grid -->
+
+            <!-- Load More Button -->
+            <div class="flex justify-center mt-12">
+                <button 
+                    id="load-more-button"
+                    onclick="loadMoreProjects()"
+                    class="border-2 border-accent text-accent font-bold py-3 px-10 rounded-lg hover:bg-accent hover:text-primary-bg transition duration-300 uppercase tracking-widest shadow-lg shadow-accent/20"
+                >
+                    _LOAD_MORE_PROJECTS_
+                </button>
+            </div>
+
+        </section>
+
+        <!-- 3. Skills Section -->
+        <section id="skills" class="pt-16">
+            <div class="flex items-center space-x-4 mb-12">
+                <span class="text-accent text-3xl font-mono">//</span>
+                <h2 class="text-4xl font-bold text-white">Core Competencies & Tools</h2>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-6">
+                <!-- Operating Systems & Scripting -->
+                <div class="bg-secondary-bg p-5 rounded-xl border-2 border-gray-800 hover:border-accent transition duration-300 shadow-md shadow-gray-900/50">
+                    <h4 class="text-2xl font-semibold text-accent mb-3">Operating Systems & Scripting</h4>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="bg-gray-800 text-highlight px-3 py-1 rounded-md text-sm border border-gray-700">Linux (Kali/Ubuntu)</span>
+                        <span class="bg-gray-800 text-highlight px-3 py-1 rounded-md text-sm border border-gray-700">Python</span>
+                        <span class="bg-gray-800 text-highlight px-3 py-1 rounded-md text-sm border border-gray-700">Bash/Shell</span>
+                    </div>
+                </div>
+                <!-- Security Tools (Highlighted) -->
+                <div class="bg-secondary-bg p-5 rounded-xl border-2 border-accent transition duration-300 shadow-lg shadow-accent/20">
+                    <h4 class="text-2xl font-semibold text-white mb-3">Security Tools</h4>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="bg-accent text-primary-bg px-3 py-1 rounded-md text-sm border border-white font-medium">Nmap</span>
+                        <span class="bg-accent text-primary-bg px-3 py-1 rounded-md text-sm border border-white font-medium">Burp Suite</span>
+                        <span class="bg-gray-800 text-highlight px-3 py-1 rounded-md text-sm border border-gray-700">Wireshark</span>
+                        <span class="bg-gray-800 text-highlight px-3 py-1 rounded-md text-sm border border-gray-700">Metasploit</span>
+                    </div>
+                </div>
+                <!-- Development & Analysis -->
+                <div class="bg-secondary-bg p-5 rounded-xl border-2 border-gray-800 hover:border-accent transition duration-300 shadow-md shadow-gray-900/50">
+                    <h4 class="text-2xl font-semibold text-accent mb-3">Analysis & Concepts</h4>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="bg-gray-800 text-highlight px-3 py-1 rounded-md text-sm border border-gray-700">Malware Analysis</span>
+                        <span class="bg-gray-800 text-highlight px-3 py-1 rounded-md text-sm border border-gray-700">Networking (TCP/IP)</span>
+                        <span class="bg-gray-800 text-highlight px-3 py-1 rounded-md text-sm border border-gray-700">Vulnerability Scanning</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- 4. About Section -->
+        <section id="about" class="pt-16">
+            <div class="flex items-center space-x-4 mb-12">
+                <span x-html="icons.user" class="text-accent"></span>
+                <h2 class="text-4xl font-bold text-white">About Sriram</h2>
+            </div>
+            
+            <div class="lg:col-span-2 p-8 bg-secondary-bg rounded-xl shadow-xl shadow-gray-900/50 border border-gray-800 space-y-4 text-lg text-highlight">
+                    
+                    <!-- Image Added Here: Floats left on MD+ screens, centered on mobile -->
+                    <img 
+                        src="assets/img/image.png" 
+                        alt="Sriram Profile Picture" 
+                        class="mx-auto w-24 h-24 rounded-full object-cover border-3 border-accent shadow-md shadow-accent/20 mb-4 md:float-left md:mr-6"
+                    />
+                    
+                    <p>I am a cybersecurity student dedicated to understanding the intricacies of digital threats and building resilient defense mechanisms. My hands-on experience comes from working with **Linux** environments and actively participating in **Capture the Flag (CTF)** challenges.</p>
+                    <p>My core focus areas include **ethical hacking**, deeply exploring **malware analysis** techniques, and mastering specialized tools like **Nmap** for network discovery and **Burp Suite** for web application security testing.</p>
+                    <p>I am currently seeking opportunities where I can apply my theoretical knowledge and practical skills to contribute to secure software development or defensive security operations. Let's connect and discuss the future of digital security!</p>
+                </div>
+        </section>
+
+        <!-- 5. Education & Certifications Section -->
+        <section id="education" class="pt-16">
+            <div class="flex items-center space-x-4 mb-12">
+                <span x-html="icons.graduationCap" class="text-accent"></span>
+                <h2 class="text-4xl font-bold text-white">Education & Timeline</h2>
+            </div>
+            
+            <div class="space-y-10 max-w-4xl mx-auto">
+                
+                <!-- Education Entry 1 -->
+                <div class="relative pl-8 group">
+                    <!-- Line and Dot (Responsive Timeline) -->
+                    <div class="absolute left-0 top-0 h-full w-0.5 bg-gray-700">
+                        <div class="absolute -left-2 top-0 w-5 h-5 bg-accent rounded-full border-4 border-primary-bg transition-all duration-300 group-hover:scale-125 shadow-md shadow-accent/40"></div>
+                    </div>
+
+                    <p class="text-highlight text-sm uppercase tracking-wider mb-1">2024 – 2028</p>
+                    <h3 class="text-xl font-semibold text-accent mb-1">B.E in Computer Science & Engineering (CYBER SECURITY) </h3>
+                    <p class="text-highlight mb-3">Loyola institute of technology - <span class="text-accent">600123</span> | Chennai, Tamil Nadu</p>
+                    <ul class="list-disc list-inside space-y-2 text-base text-highlight ml-4 p-4 bg-secondary-bg rounded-lg border border-gray-800 shadow-sm">
+                        <li>Relevant Coursework: Network Security, Cryptography, Operating Systems, Web Application Development.</li>
+                        <li>Actively involved in the university's Cybersecurity Club, focusing on weekly penetration testing labs.</li>
+                    </ul>
+                </div>
+
+                <!-- Certification/Course Entry 2 -->
+                <div class="relative pl-8 group">
+                    <!-- Line and Dot (Responsive Timeline) -->
+                    <div class="absolute left-0 top-0 h-full w-0.5 bg-gray-700">
+                        <div class="absolute -left-2 top-0 w-5 h-5 bg-accent rounded-full border-4 border-primary-bg transition-all duration-300 group-hover:scale-125 shadow-md shadow-accent/40"></div>
+                    </div>
+
+                    <p class="text-highlight text-sm uppercase tracking-wider mb-1">Ongoing</p>
+                    <h3 class="text-xl font-semibold text-accent mb-1">CompTIA Security+ Certification Prep</h3>
+                    <p class="text-highlight mb-3">Self-Study & Online Platforms</p>
+                    <ul class="list-disc list-inside space-y-2 text-base text-highlight ml-4 p-4 bg-secondary-bg rounded-lg border border-gray-800 shadow-sm">
+                        <li>Mastering core security concepts including risk management and security operations.</li>
+                        <li>Focused on domain 5: Architecture and Design.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. Contact Section -->
+        <section id="contact" class="pt-16 pb-16">
+            <div class="flex items-center space-x-4 mb-12">
+                <span x-html="icons.mail" class="text-accent"></span>
+                <h2 class="text-4xl font-bold text-white">Contact & Connect</h2>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-8 bg-secondary-bg p-8 rounded-xl shadow-xl shadow-gray-900/50 border border-gray-800">
+                <!-- Contact Form -->
+                <form action="#" method="POST" class="space-y-4">
+                    <h3 class="text-xl font-semibold text-accent mb-3">Send a Message</h3>
+                    <div>
+                        <label for="name" class="block text-sm font-medium text-highlight mb-1">Name</label>
+                        <input type="text" id="name" name="name" class="w-full bg-primary-bg border border-gray-700 text-white p-3 rounded-lg focus:ring-accent focus:border-accent transition shadow-inner" placeholder="Your Name" required>
+                    </div>
+                    <div>
+                        <label for="email" class="block text-sm font-medium text-highlight mb-1">Email</label>
+                        <input type="email" id="email" name="email" class="w-full bg-primary-bg border border-gray-700 text-white p-3 rounded-lg focus:ring-accent focus:border-accent transition shadow-inner" placeholder="you@example.com" required>
+                    </div>
+                    <div>
+                        <label for="message" class="block text-sm font-medium text-highlight mb-1">Message</label>
+                        <textarea id="message" name="message" rows="4" class="w-full bg-primary-bg border border-gray-700 text-white p-3 rounded-lg focus:ring-accent focus:border-accent transition shadow-inner" placeholder="I'd love to chat about..." required></textarea>
+                    </div>
+                    <button type="submit" class="w-full bg-accent text-primary-bg font-bold py-3 px-4 rounded-lg hover:bg-amber-600 transition duration-300 shadow-md shadow-accent/40 uppercase tracking-widest">
+                        _SEND_
+                    </button>
+                </form>
+
+                <!-- Contact Details -->
+                <div class="space-y-6 pt-6 md:pt-0">
+                    <h3 class="text-xl font-semibold text-accent">Direct Connection</h3>
+                    <p class="text-highlight">I am actively seeking internships and entry-level roles in security analysis or penetration testing.</p>
+                    
+                    <div class="space-y-4">
+                        <div class="flex items-center space-x-3">
+                            <span class="text-accent" x-html="icons.mail"></span>
+                            <a class="text-white" href="mailto:sriram0607@gmail.com">mailto:sriram0607@gmail.com</a>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <span class="text-accent"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6"><path d="M16 8a6 6 0 0 1 6 6v7H18v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7H10v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg></span>
+                            <a href="https://linkedin.com/in/sriram-sriram-41b52532b" class="text-white hover:text-accent transition duration-200" target="_blank">linkedin.com/in/sriram-sriram-41b52532b</a>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <span class="text-accent" x-html="icons.github"></span>
+                            <a href="https://github.com/heyshreee" class="text-white hover:text-accent transition duration-200" target="_blank">github.com/heyshreee</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-secondary-bg mt-16 py-8 border-t border-accent/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-highlight text-sm">
+            <p>&copy; 2025 Sriram. All Rights Reserved. | <span class="text-accent">Privacy Policy</span>.</p>
+        </div>
+    </footer>
+    
+    <!-- Script to simulate the x-html utility for inserting icons -->
+   <script src="assets/js/app.js"></script>
+</body>
+</html>

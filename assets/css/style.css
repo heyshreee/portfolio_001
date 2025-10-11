@@ -1,0 +1,24 @@
+html {
+  scroll-behavior: smooth;
+}
+body {
+  font-family: "Inter", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+/* Custom Text Shadow for Hero Title (Terminal Glow Effect) */
+.text-glow {
+  text-shadow: 0 0 5px rgba(245, 158, 11, 0.5), 0 0 10px rgba(245, 158, 11, 0.3);
+}
+
+/* New Dark Theme Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background-color: #f59e0b; /* Amber/Gold */
+  border-radius: 4px;
+}
+::-webkit-scrollbar-track {
+  background-color: #0a0a0a;
+}
