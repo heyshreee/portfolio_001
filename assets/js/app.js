@@ -106,7 +106,7 @@ const hiddenContainer = document.getElementById("hidden-projects-container");
 
 async function fetchProjects() {
   try {
-    const res = await fetch("https://portfolio-data-manger.onrender.com/api/v1/projects"); // update URL if needed
+    const res = await fetch("https://project-management-mdb.onrender.com/api/v1/projects"); // update URL if needed
     if (!res.ok) throw new Error(`HTTP error! status: ${res.status}`);
     projects = await res.json();
     renderProjects();
